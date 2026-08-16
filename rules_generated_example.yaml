@@ -1,0 +1,48 @@
+expected_columns:
+- order_id
+- customer_email
+- quantity
+- unit_price
+- order_date
+checks:
+- check: schema
+  severity: fail
+- check: duplicates
+  column: order_id
+  severity: fail
+- check: nulls
+  column: order_id
+  max_null_pct: 0.05
+  severity: fail
+- check: nulls
+  column: customer_email
+  max_null_pct: 0.07
+  severity: warn
+- check: format
+  column: customer_email
+  regex: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+  severity: warn
+- check: nulls
+  column: quantity
+  max_null_pct: 0.05
+  severity: warn
+- check: outliers
+  column: quantity
+  method: iqr
+  iqr_multiplier: 1.5
+  max_outlier_pct: 0.05
+  severity: warn
+- check: nulls
+  column: unit_price
+  max_null_pct: 0.05
+  severity: warn
+- check: outliers
+  column: unit_price
+  method: iqr
+  iqr_multiplier: 1.5
+  max_outlier_pct: 0.05
+  severity: warn
+- check: nulls
+  column: order_date
+  max_null_pct: 0.05
+  severity: warn
